@@ -32,6 +32,8 @@
 """Shell script IO redirection sample
 """
 
+load("@rules_shell//shell:sh_binary.bzl", "sh_binary")
+
 sh_binary(
     name = "shfunctions",
     srcs = ["src/functions.sh"]
