@@ -35,6 +35,7 @@ This example uses a Swift binary linked with an Objective-C library to run
 the Object-C code.
 """
 
+load("@rules_cc//cc:defs.bzl", "objc_library")
 load("@rules_swift//swift:swift.bzl", "swift_binary")
 
 objc_library(

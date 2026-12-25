@@ -36,6 +36,7 @@ See: https://developer.apple.com/documentation/metal/using_a_render_pipeline_to_
 
 load("@rules_apple//apple:macos.bzl", "macos_application")
 load("@rules_apple//apple:versioning.bzl", "apple_bundle_version")
+load("@rules_cc//cc:defs.bzl", "objc_library")
 load("@rules_metal//:metal.bzl", "metal_binary")
 
 metal_binary(
