@@ -34,6 +34,8 @@
 Wrap calls to clang-tidy installed in the system path.
 """
 
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
 cc_binary(
     name = "clangformat",
     srcs = glob(["src/**/*.cc"]),
