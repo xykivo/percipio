@@ -44,6 +44,7 @@
   the year is the current year
 - License comments should start with SPDX-License-Identifier in a separate line
 - Follow code style instructions in code_style.md
+- Do not align comments placed after fields, parameters or arguments
 
 ## C/C++
 
