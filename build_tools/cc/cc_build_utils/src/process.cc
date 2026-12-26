@@ -45,8 +45,10 @@ namespace ccbuildutils {
 namespace {
 
 FILE* OpenProcess(std::string_view command) {
-  FILE* process = popen(command.data(), "r");
-  if (NULL == process) {
+  const std::string cmd{command};
+  // NOLINTNEXTLINE(bugprone-command-processor,misc-include-cleaner)
+  FILE* process = popen(cmd.c_str(), "r");
+  if (nullptr == process) {
     throw std::runtime_error("Failed to open process");
   }
   return process;
@@ -69,19 +71,20 @@ void Process::swap(Process& other) noexcept { std::swap(pipe_, other.pipe_); }
 
 int Process::Close() noexcept {
   int result{0};
-  if (NULL != pipe_) {
+  if (nullptr != pipe_) {
+    // NOLINTNEXTLINE(misc-include-cleaner)
     result = pclose(pipe_);
-    pipe_ = NULL;
+    pipe_ = nullptr;
   }
   return result;
 }
 
-std::optional<std::string> Process::Read(int count) noexcept {
-  if (NULL == pipe_) {
+std::optional<std::string> Process::Read(int count) {
+  if (nullptr == pipe_) {
     return {};
   }
   std::string output(count, '\0');
-  if (nullptr == fgets(&(output[0]), count, pipe_)) {
+  if (nullptr == fgets(output.data(), count, pipe_)) {
     return {};
   }
   return output;

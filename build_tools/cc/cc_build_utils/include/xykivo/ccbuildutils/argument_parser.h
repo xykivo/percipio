@@ -54,13 +54,13 @@ class CommandLineArgument {
   /// Access the argument name (based on the long option)
   ///
   /// \return The argument name (derived from the long option)
-  std::string GetName() const;
+  [[nodiscard]] std::string GetName() const;
 
   /// Access the positional argument value as a given type
   ///
   /// \return The argument value as the given type
   template <typename T>
-  T GetValue() const {
+  [[nodiscard]] T GetValue() const {
     return StringTo<T>(value_);
   }
 
@@ -68,8 +68,8 @@ class CommandLineArgument {
   void SetValue(std::string_view value);  ///< [in] The argument value string
 
  private:
-  std::string name_{};
-  std::string value_{};
+  std::string name_;
+  std::string value_;
 };
 
 /// Optional command line argument data container
@@ -95,18 +95,18 @@ class CommandLineOption {
   /// Access the argument long option
   ///
   /// \return The argument long option
-  std::string GetLongOption() const;
+  [[nodiscard]] std::string GetLongOption() const;
 
   /// Access the argument short option
   ///
   /// \return The argument short option
-  std::string GetShortOption() const;
+  [[nodiscard]] std::string GetShortOption() const;
 
   /// Access the optional argument value as a given type
   ///
   /// \return The argument value as the given type
   template <typename T>
-  T GetValue() const {
+  [[nodiscard]] T GetValue() const {
     return StringTo<T>(value_);
   }
 
@@ -114,18 +114,18 @@ class CommandLineOption {
   void SetValue(std::string_view value);  ///< [in] The argument value string
 
  private:
-  std::string long_option_{};
-  std::string short_option_{};
-  std::string value_{};
+  std::string long_option_;
+  std::string short_option_;
+  std::string value_;
 };
 
 /// Parse the given command line arguments
 ///
 /// Passing two optional arguments with conflicting long/short names will
 /// cause command line parsing errors.
-void parse_args(
-    int argc,            ///< [in] Number of command line arguments
-    const char* argv[],  ///< [in] Arguments passed to the command line
+void ParseArgs(
+    int argc,  ///< [in] Number of command line arguments
+    std::span<const char*> argv,  ///< [in] Arguments passed to the command line
     std::span<CommandLineArgument>
         arguments,  ///< [inout] Positional arguments names and values
     std::span<CommandLineOption>

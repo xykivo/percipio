@@ -45,8 +45,10 @@ py_binary(
     name = "dice_rolls_odds",
     srcs = [
         "src/dice_rolls_odds.py",
+        "src/__init__.py",
     ],
     main = "src/dice_rolls_odds.py",
+    legacy_create_init = 0,
     python_version = "PY3",
     visibility = ["//visibility:public"],
 )
@@ -56,8 +58,10 @@ py_binary(
     name = "gen_name",
     srcs = [
         "src/gen_name.py",
+        "src/__init__.py",
     ],
     main = "src/gen_name.py",
+    legacy_create_init = 0,
     python_version = "PY3",
     visibility = ["//visibility:public"],
 )

@@ -1,6 +1,8 @@
 #!/usr/bin/python3
 # -*- coding: utf-8 -*-
 
+# SPDX-License-Identifier: BSD-3-Clause
+#
 # BSD 3-Clause License
 #
 # Copyright (c) 2021, Dror Smolarsky
@@ -41,7 +43,9 @@ line form the license.
 '''
 
 
-BSD_LICENSE_3_CLAUSE = r'''BSD 3-Clause License
+BSD_LICENSE_3_CLAUSE = r'''SPDX-License-Identifier: BSD-3-Clause
+
+BSD 3-Clause License
 
 Copyright \(c\) (?P<year>[\d\-]+), (?P<copyright_owner>[\w\s]+)
 All rights reserved\.

@@ -29,9 +29,15 @@
 // ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 // POSSIBILITY OF SUCH DAMAGE.
 
+#include <algorithm>
+#include <cstddef>
+#include <exception>
 #include <fstream>
 #include <iostream>
-#include <regex>
+#include <optional>
+#include <span>
+#include <string>
+#include <string_view>
 #include <vector>
 
 #include "xykivo/ccbuildutils/argument_parser.h"
@@ -44,7 +50,7 @@ int RunClangTidy(std::string_view path_list, std::string_view copts) {
   command_line.append(path_list);
   command_line.append(" -- -x c++ ");
   command_line.append(copts);
-  std::replace(command_line.begin(), command_line.end(), ',', ' ');
+  std::ranges::replace(command_line, ',', ' ');
   xykivo::ccbuildutils::Process clang_tidy(command_line);
   std::string clang_tidy_output{};
   static constexpr int kOutputSize{128};
@@ -54,29 +60,44 @@ int RunClangTidy(std::string_view path_list, std::string_view copts) {
     clang_tidy_output.append(clang_tidy_pipe_output.value());
     clang_tidy_pipe_output = clang_tidy.Read(kOutputSize);
   }
-  std::cout << clang_tidy_output << std::endl;
+  std::cout << clang_tidy_output << '\n';
   return clang_tidy.Close();
 }
 
 }  // namespace
 
 int main(int argc, const char* argv[]) {
-  std::vector<xykivo::ccbuildutils::CommandLineArgument> arguments{
-      xykivo::ccbuildutils::CommandLineArgument{"lint_succeeded"},
-      xykivo::ccbuildutils::CommandLineArgument{"src_files"}};
-  std::vector<xykivo::ccbuildutils::CommandLineOption> options{
-      xykivo::ccbuildutils::CommandLineOption{"--copts", ""}};
-  parse_args(argc, argv, arguments, options);
-  int result = RunClangTidy(arguments[1].GetValue<std::string>(),
-                            options[0].GetValue<std::string>());
+  try {
+    std::vector<xykivo::ccbuildutils::CommandLineArgument> arguments{
+        xykivo::ccbuildutils::CommandLineArgument{
+            "lint_succeeded",
+        },
+        xykivo::ccbuildutils::CommandLineArgument{
+            "src_files",
+        },
+    };
+    std::vector<xykivo::ccbuildutils::CommandLineOption> options{
+        xykivo::ccbuildutils::CommandLineOption{
+            "--copts",
+            "",
+        },
+    };
+    ParseArgs(argc,
+              std::span<const char*>{argv, static_cast<std::size_t>(argc)},
+              arguments, options);
+    const int result = RunClangTidy(arguments[1].GetValue<std::string>(),
+                                    options[0].GetValue<std::string>());
 
-  std::cout << "clang-tidy result=" << result << std::endl;
+    std::cout << "clang-tidy result=" << result << '\n';
 
-  if (0 == result) {
-    std::ofstream out{arguments[0].GetValue<std::string>(),
-                      /* mode */ std::ios_base::out};
-    out << "C++ lint of " << arguments[1].GetValue<std::string>()
-        << " succeeded";
+    if (0 == result) {
+      std::ofstream out{arguments[0].GetValue<std::string>(),
+                        /* mode */ std::ios_base::out};
+      out << "C++ lint of " << arguments[1].GetValue<std::string>()
+          << " succeeded";
+    }
+    return result;
+  } catch (const std::exception&) {
+    return 1;
   }
-  return result;
 }

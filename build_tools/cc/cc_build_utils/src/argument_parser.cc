@@ -32,11 +32,11 @@
 #include "xykivo/ccbuildutils/argument_parser.h"
 
 #include <algorithm>
-#include <functional>
-#include <iostream>
+#include <cstddef>
 #include <regex>
 #include <span>
 #include <stdexcept>
+#include <string>
 #include <string_view>
 
 namespace xykivo {
@@ -47,8 +47,7 @@ std::string StringTo<std::string>(std::string_view str) {
   return std::string(str);
 };
 
-CommandLineArgument::CommandLineArgument(std::string_view name)
-    : name_(name), value_("") {}
+CommandLineArgument::CommandLineArgument(std::string_view name) : name_(name) {}
 
 std::string CommandLineArgument::GetName() const { return name_; }
 
@@ -58,21 +57,22 @@ CommandLineOption::CommandLineOption(std::string_view long_option,
                                      std::string_view default_value)
     : CommandLineOption(long_option, /* short_option */ "", default_value) {}
 
+// NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
 CommandLineOption::CommandLineOption(std::string_view long_option,
                                      std::string_view short_option,
                                      std::string_view default_value)
     : long_option_(long_option),
       short_option_(short_option),
       value_(default_value) {
-  static const std::regex kLongOptionRegex{"\\-\\-[0-9a-zA-Z\\-]+"};
+  static const std::regex kLongOptionRegex{R"(\-\-[0-9a-zA-Z\-]+)"};
   std::smatch option_match;
   if (!std::regex_match(long_option_, option_match, kLongOptionRegex)) {
     throw std::invalid_argument(
         "Long command line argument must starts with '--' and contain at least "
         "one letter or digit");
   }
-  if ("" != short_option_) {
-    static const std::regex kShortOptionRegex{"\\-[0-9a-zA-Z\\-]w"};
+  if (!short_option_.empty()) {
+    static const std::regex kShortOptionRegex{R"(\-[0-9a-zA-Z\-]w)"};
     if (!std::regex_match(short_option_, option_match, kShortOptionRegex)) {
       throw std::invalid_argument(
           "Short command line argument must starts with '-' and exactly one "
@@ -87,21 +87,21 @@ std::string CommandLineOption::GetShortOption() const { return short_option_; }
 
 void CommandLineOption::SetValue(std::string_view value) { value_ = value; }
 
-void parse_args(int argc, const char* argv[],
-                std::span<CommandLineArgument> arguments,
-                std::span<CommandLineOption> options) {
-  if ((0 == argc) || (nullptr == argv)) {
+void ParseArgs(int argc, std::span<const char*> argv,
+               std::span<CommandLineArgument> arguments,
+               std::span<CommandLineOption> options) {
+  if ((0 == argc) || argv.empty()) {
     throw std::invalid_argument("Invalid command line arguments list");
   }
-  size_t arg_index{0};
+  std::size_t arg_index{0};
   for (int i = 1; i < argc; ++i) {
     const char* arg = argv[i];
     if ('-' == arg[0]) {
-      auto option = std::find_if(options.begin(), options.end(),
-                                 [arg](const CommandLineOption& opt) {
-                                   return ((opt.GetLongOption() == arg) ||
-                                           (opt.GetShortOption(), arg));
-                                 });
+      const auto option =
+          std::ranges::find_if(options, [arg](const CommandLineOption& opt) {
+            return (opt.GetLongOption() == arg) ||
+                   (opt.GetShortOption() == arg);
+          });
       ++i;
       if (i == argc) {
         throw std::runtime_error("Missing option value");
