@@ -29,13 +29,16 @@
 // ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 // POSSIBILITY OF SUCH DAMAGE.
 
-#include <cstdlib>
-
 #include <algorithm>
+#include <cstddef>
+#include <exception>
 #include <fstream>
+#include <ios>
 #include <optional>
 #include <regex>
-#include <stdexcept>
+#include <span>
+#include <string>
+#include <string_view>
 #include <vector>
 
 #include "xykivo/ccbuildutils/argument_parser.h"
@@ -47,7 +50,7 @@ std::string RunClangFormat(std::string_view path_list) {
   std::string command_line =
       "clang-format --color --output-replacements-xml --style=file ";
   command_line.append(path_list);
-  std::replace(command_line.begin(), command_line.end(), ',', ' ');
+  std::ranges::replace(command_line, ',', ' ');
   xykivo::ccbuildutils::Process clang_format(command_line);
   std::string clang_format_output{};
   static constexpr int kOutputSize{128};
@@ -64,29 +67,38 @@ std::string RunClangFormat(std::string_view path_list) {
 bool CheckForStyleErrors(std::string_view clang_format_output) {
   static const std::regex kReplacementRegex{"replacement offset="};
   std::cmatch replacement_match;
-  if (std::regex_search(clang_format_output.begin(), clang_format_output.end(),
-                        replacement_match, kReplacementRegex)) {
-    return true;
-  }
-  return false;
+  return std::regex_search(clang_format_output.begin(),
+                           clang_format_output.end(), replacement_match,
+                           kReplacementRegex);
 }
 
 }  // namespace
 
 int main(int argc, const char* argv[]) {
-  std::vector<xykivo::ccbuildutils::CommandLineArgument> arguments{
-      xykivo::ccbuildutils::CommandLineArgument{"code_style_check_succeeded"},
-      xykivo::ccbuildutils::CommandLineArgument{"src_files"}};
-  std::vector<xykivo::ccbuildutils::CommandLineOption> options{};
-  parse_args(argc, argv, arguments, options);
-  std::string clang_format_output =
-      RunClangFormat(arguments[1].GetValue<std::string>());
-  if (CheckForStyleErrors(clang_format_output)) {
+  try {
+    std::vector<xykivo::ccbuildutils::CommandLineArgument> arguments{
+        xykivo::ccbuildutils::CommandLineArgument{
+            "code_style_check_succeeded",
+        },
+        xykivo::ccbuildutils::CommandLineArgument{
+            "src_files",
+        },
+    };
+    std::vector<xykivo::ccbuildutils::CommandLineOption> options{};
+    ParseArgs(argc,
+              std::span<const char*>{argv, static_cast<std::size_t>(argc)},
+              arguments, options);
+    const std::string clang_format_output =
+        RunClangFormat(arguments[1].GetValue<std::string>());
+    if (CheckForStyleErrors(clang_format_output)) {
+      return 1;
+    }
+    std::ofstream out{arguments[0].GetValue<std::string>(),
+                      /* mode */ std::ios_base::out};
+    out << "C++ code style check of " << arguments[1].GetValue<std::string>()
+        << " succeeded";
+    return 0;
+  } catch (const std::exception&) {
     return 1;
   }
-  std::ofstream out{arguments[0].GetValue<std::string>(),
-                    /* mode */ std::ios_base::out};
-  out << "C++ code style check of " << arguments[1].GetValue<std::string>()
-      << " succeeded";
-  return 0;
 }

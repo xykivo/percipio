@@ -51,7 +51,7 @@ class Process {
   Process(const Process&) = delete;
   Process& operator=(const Process&) = delete;
 
-  Process(std::string_view command);
+  explicit Process(std::string_view command);
 
   Process(Process&& other) noexcept;
   Process& operator=(Process&& other) noexcept;
@@ -79,11 +79,11 @@ class Process {
   /// \return A string that contains the characters read the process standard
   ///         output. The string will be empty if no characters were read from
   ///         process standard output, if the process is already closed, or an
-  ///         error occured.
-  std::optional<std::string> Read(int count) noexcept;
+  ///         error occured. Exceptions may be thrown on allocation failure.
+  std::optional<std::string> Read(int count);
 
  private:
-  FILE* pipe_{NULL};
+  FILE* pipe_{nullptr};
 };
 
 // template <typename Callback, size_t PipeBufferSize>
