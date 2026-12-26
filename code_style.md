@@ -97,10 +97,18 @@ Rational:
 # Go
 [Google Go coding style](https://google.github.io/styleguide/go/)
 
+# HTML
+
+Use W3C style
+
 # Java
 
 Follow the
 [Google Java coding style](https://google.github.io/styleguide/javaguide.html).
+
+# Javascript
+
+Use Prettier style
 
 # Kotlin
 
