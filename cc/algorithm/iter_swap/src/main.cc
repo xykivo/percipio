@@ -42,7 +42,7 @@ int main() {
   std::array<int, kArraySize> array_0{1, 2, 3, 4};
   std::array<int, kArraySize> array_1{-1, -2, -3, -4};
   std::cout << "swapping begin iterator of array_0=[";
-  auto print_int = [](int integer) { std::cout << integer << ' '; };
+  const auto print_int = [](int integer) { std::cout << integer << ' '; };
   // NOLINTNEXTLINE(modernize-use-ranges)
   std::for_each(array_0.begin(), array_0.end(), print_int);
   std::cout << "] with begin iterator of array_1=[";

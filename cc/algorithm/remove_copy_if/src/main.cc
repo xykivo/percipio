@@ -36,18 +36,19 @@
 int main() {
   std::cout << "STL std::remove_copy_if sample\n";
   static constexpr int kArraySize{8};
-  static constexpr std::array<int, kArraySize> kSrcArray{-1, 1, -2, 2,
-                                                         -3, 3, -4, 4};
+  static constexpr std::array<int, kArraySize> kSrcArray{
+      -1, 1, -2, 2, -3, 3, -4, 4,
+  };
   std::array<int, kSrcArray.size()> dst_array{};
   std::cout << "copy (except negative numbers) from [";
-  auto print_int = [](int integer) { std::cout << integer << ' '; };
+  const auto print_int = [](int integer) { std::cout << integer << ' '; };
   // NOLINTNEXTLINE(modernize-use-ranges)
   std::for_each(kSrcArray.begin(), kSrcArray.end(), print_int);
   std::cout << "] to [";
-  auto is_negative = [](int integer) { return (0 > integer); };
+  const auto is_negative = [](int integer) { return (0 > integer); };
   // NOLINTNEXTLINE(modernize-use-ranges)
-  auto* iter = std::remove_copy_if(kSrcArray.begin(), kSrcArray.end(),
-                                   dst_array.begin(), is_negative);
+  const auto* iter = std::remove_copy_if(kSrcArray.begin(), kSrcArray.end(),
+                                         dst_array.begin(), is_negative);
   // NOLINTNEXTLINE(modernize-use-ranges)
   std::for_each(dst_array.begin(), dst_array.end(), print_int);
   std::cout << "]\n";

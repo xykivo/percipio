@@ -32,6 +32,8 @@
 """Rules to run code style tools on C++ targets.
 """
 
+load("@rules_cc//cc:defs.bzl", "CcInfo")
+
 CcCodeStyleInfo = provider(
     doc = "Information for checking C++ files code style",
     fields = {

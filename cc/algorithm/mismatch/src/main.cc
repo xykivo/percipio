@@ -51,12 +51,12 @@ void CompareRangeMismatch(const std::array<int, ArraySize>& array_0,
   xykivo::percipio::util::OutputRange(std::cout, array_1.begin(), array_1.end(),
                                       " ");
   std::cout << '\n';
-  auto not_equal = std::mismatch(array_0.begin(), array_0.end(),
-                                 array_1.begin(), array_1.end());
+  const auto not_equal = std::mismatch(array_0.begin(), array_0.end(),
+                                       array_1.begin(), array_1.end());
   if (not_equal.first == array_0.end()) {
     std::cout << "\tall elements are equal\n";
   } else {
-    std::cout << '\t' << *(not_equal.first) << " != " << *(not_equal.second)
+    std::cout << '\t' << *not_equal.first << " != " << *not_equal.second
               << '\n';
   }
   std::cout << '\n';
@@ -77,17 +77,17 @@ void IsLessThan0RangeMismatch(const std::array<int, ArraySize>& array_0,
   std::cout << '\n';
   // The predicate returns true if there is no mismtach, and false if there is
   // a mismatch
-  auto less_than_0_predicate = [](int int_0, int int_1) {
+  const auto less_than_0_predicate = [](int int_0, int int_1) {
     return ((0 <= int_0) && (0 <= int_1));
   };
-  auto is_less_than_0 =
+  const auto is_less_than_0 =
       std::mismatch(array_0.begin(), array_0.end(), array_1.begin(),
                     array_1.end(), less_than_0_predicate);
   if (is_less_than_0.first == array_0.end()) {
     std::cout << "\tall elements greater than 0\n";
   } else {
-    std::cout << '\t' << *(is_less_than_0.first) << " is less than 0,  or "
-              << *(is_less_than_0.second) << " is less than 0\n";
+    std::cout << '\t' << *is_less_than_0.first << " is less than 0,  or "
+              << *is_less_than_0.second << " is less than 0\n";
   }
   std::cout << '\n';
 }

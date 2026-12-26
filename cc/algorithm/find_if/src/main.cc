@@ -44,7 +44,7 @@ namespace {
 template <size_t ArraySize>
 void FindIntGreaterThanInRange(const std::array<int, ArraySize>& array,
                                int integer) {
-  auto greater_than = [&integer](int num) { return (num > integer); };
+  const auto greater_than = [&integer](int num) { return (num > integer); };
   auto greater_than_i = std::find_if(array.begin(), array.end(), greater_than);
   if (array.end() != greater_than_i) {
     std::cout << *greater_than_i << " is greater than ";

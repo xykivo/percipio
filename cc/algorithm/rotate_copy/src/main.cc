@@ -44,7 +44,7 @@ int main() {
   static constexpr int kElementsRotatedCount{kArraySize / 2};
   std::cout << "Rotating " << kElementsRotatedCount
             << " first elements of src_array=[";
-  auto print_int = [](int integer) { std::cout << integer << ' '; };
+  const auto print_int = [](int integer) { std::cout << integer << ' '; };
   // NOLINTNEXTLINE(modernize-use-ranges)
   std::for_each(src_array.begin(), src_array.end(), print_int);
   std::cout << "] copied to dst_array=[";

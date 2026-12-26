@@ -38,6 +38,7 @@ Experiments to check object life cycle in
 
 load("@rules_apple//apple:macos.bzl", "macos_application")
 load("@rules_apple//apple:versioning.bzl", "apple_bundle_version")
+load("@rules_cc//cc:defs.bzl", "objc_library")
 
 objc_library(
     name = "objcarclife",

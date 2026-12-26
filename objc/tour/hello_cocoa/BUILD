@@ -37,6 +37,7 @@ Use a Swift binary to run the Objective-C window code.
 
 load("@rules_apple//apple:macos.bzl", "macos_application")
 load("@rules_apple//apple:versioning.bzl", "apple_bundle_version")
+load("@rules_cc//cc:defs.bzl", "objc_library")
 
 objc_library(
     name = "xkvhellococoa",

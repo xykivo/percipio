@@ -41,8 +41,9 @@
 int main() {
   std::cout << "STL std::copy_n samples\n";
   static constexpr size_t kArraySize{8};
-  static constexpr std::array<int, kArraySize> kSrcArray{0, 1, 2, 3,
-                                                         4, 5, 6, 7};
+  static constexpr std::array<int, kArraySize> kSrcArray{
+      0, 1, 2, 3, 4, 5, 6, 7,
+  };
   static constexpr size_t kCopyCount{kSrcArray.size() / 2};
   std::cout << "Copied " << kCopyCount << " element of [";
   xykivo::percipio::util::OutputRange(std::cout, kSrcArray.begin(),

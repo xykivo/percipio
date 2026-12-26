@@ -39,12 +39,12 @@ int main() {
   std::array<int, kArraySize> array{-1, 1, -1, 2, -1, 3, -1, 4};
   static constexpr int kRemovedElement{-1};
   std::cout << "remove " << kRemovedElement << " from [";
-  auto print_int = [](int integer) { std::cout << integer << ' '; };
+  const auto print_int = [](int integer) { std::cout << integer << ' '; };
   // NOLINTNEXTLINE(modernize-use-ranges)
   std::for_each(array.begin(), array.end(), print_int);
   std::cout << "] = [";
   // NOLINTNEXTLINE(modernize-use-ranges)
-  auto* iter = std::remove(array.begin(), array.end(), kRemovedElement);
+  const auto* iter = std::remove(array.begin(), array.end(), kRemovedElement);
   // NOLINTNEXTLINE(modernize-use-ranges)
   std::for_each(array.begin(), array.end(), print_int);
   std::cout << "]\n";

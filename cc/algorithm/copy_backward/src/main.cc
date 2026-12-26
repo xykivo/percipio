@@ -41,8 +41,9 @@
 int main() {
   std::cout << "STL std::copy_backward samples\n";
   static constexpr size_t kArraySize{8};
-  static constexpr std::array<int, kArraySize> kSrcArray{0, 1, 2, 3,
-                                                         4, 5, 6, 7};
+  static constexpr std::array<int, kArraySize> kSrcArray{
+      0, 1, 2, 3, 4, 5, 6, 7,
+  };
   std::cout << "Copied backward [";
   xykivo::percipio::util::OutputRange(std::cout, kSrcArray.begin(),
                                       kSrcArray.end(), " ");

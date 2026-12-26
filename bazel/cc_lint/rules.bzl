@@ -32,6 +32,7 @@
 """Rules to run lint tools on C++ targets
 """
 
+load("@rules_cc//cc:defs.bzl", "CcInfo")
 load("@rules_cc//cc:find_cc_toolchain.bzl", "find_cpp_toolchain", "use_cc_toolchain")
 
 CcLintInfo = provider(

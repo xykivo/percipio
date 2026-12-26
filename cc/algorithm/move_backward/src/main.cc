@@ -45,7 +45,7 @@ int main() {
     src_array[i] = std::make_unique<int>(i);
   }
   std::cout << "Moved [";
-  auto print_unique_int_ptr = [](const std::unique_ptr<int>& int_ptr) {
+  const auto print_unique_int_ptr = [](const std::unique_ptr<int>& int_ptr) {
     if (nullptr == int_ptr) {
       std::cout << "nullptr ";
     } else {

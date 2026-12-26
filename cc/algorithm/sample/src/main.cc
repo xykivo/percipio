@@ -33,27 +33,38 @@
 
 #include <algorithm>
 #include <array>
+#include <exception>
 #include <iostream>
 #include <random>
+#include <system_error>
 
 /// C++ sample algorithm main entry point
 int main() {
-  std::cout << "STL std::sample example\n";
-  static constexpr size_t kArraySize{16};
-  std::array<int, kArraySize> src_array{
-      0, 1, 2,  3,  4,  5,  6,  7,    // NOLINT(readability-magic-numbers)
-      8, 9, 10, 11, 12, 13, 14, 15};  // NOLINT(readability-magic-numbers)
-  std::array<int, src_array.size() / 3> dst_array{};
-  std::cout << "Sampling " << dst_array.size() << " elements of array=[";
-  auto print_int = [](int integer) { std::cout << integer << ' '; };
-  // NOLINTNEXTLINE(modernize-use-ranges)
-  std::for_each(src_array.begin(), src_array.end(), print_int);
-  // NOLINTNEXTLINE(modernize-use-ranges)
-  std::sample(src_array.begin(), src_array.end(), dst_array.begin(),
-              dst_array.size(), std::mt19937{std::random_device{}()});
-  std::cout << "] -> array=[";
-  // NOLINTNEXTLINE(modernize-use-ranges)
-  std::for_each(dst_array.begin(), dst_array.end(), print_int);
-  std::cout << "]\n";
+  try {
+    std::cout << "STL std::sample example\n";
+    static constexpr size_t kArraySize{16};
+    std::array<int, kArraySize> src_array{
+        0, 1, 2,  3,  4,  5,  6,  7,   // NOLINT(readability-magic-numbers)
+        8, 9, 10, 11, 12, 13, 14, 15,  // NOLINT(readability-magic-numbers)
+    };
+    std::array<int, src_array.size() / 3> dst_array{};
+    std::cout << "Sampling " << dst_array.size() << " elements of array=[";
+    const auto print_int = [](int integer) { std::cout << integer << ' '; };
+    // NOLINTNEXTLINE(modernize-use-ranges)
+    std::for_each(src_array.begin(), src_array.end(), print_int);
+    // NOLINTNEXTLINE(modernize-use-ranges)
+    std::sample(src_array.begin(), src_array.end(), dst_array.begin(),
+                dst_array.size(), std::mt19937{std::random_device{}()});
+    std::cout << "] -> array=[";
+    // NOLINTNEXTLINE(modernize-use-ranges)
+    std::for_each(dst_array.begin(), dst_array.end(), print_int);
+    std::cout << "]\n";
+  } catch (const std::system_error& error) {
+    std::cerr << "random device error: " << error.what() << '\n';
+    return 1;
+  } catch (const std::exception& error) {
+    std::cerr << "unexpected error: " << error.what() << '\n';
+    return 1;
+  }
   return 0;
 }

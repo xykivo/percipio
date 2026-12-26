@@ -32,6 +32,8 @@
 """Shell script hello person sample
 """
 
+load("@rules_shell//shell:sh_binary.bzl", "sh_binary")
+
 sh_binary(
     name = "shhelloperson",
     srcs = ["src/hello_person.sh"],

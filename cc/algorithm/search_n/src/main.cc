@@ -38,10 +38,11 @@ int main() {
   static constexpr char kOne{'1'};
   static constexpr std::string_view kBinaryString{"0110011001111000"};
   static constexpr int kMaxConsecutiveOnesSearched{
-      static_cast<int>(kBinaryString.size())};
+      static_cast<int>(kBinaryString.size()),
+  };
   for (int i = 1; kMaxConsecutiveOnesSearched > i; ++i) {
     if (kBinaryString.end() !=
-        std ::search_n(kBinaryString.begin(), kBinaryString.end(), i, kOne)) {
+        std::search_n(kBinaryString.begin(), kBinaryString.end(), i, kOne)) {
       std::cout << "Found " << i << " consecutive 1's in " << kBinaryString
                 << '\n';
     } else {

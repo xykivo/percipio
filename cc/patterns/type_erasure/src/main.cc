@@ -36,13 +36,13 @@ namespace {
 class Func {
  public:
   template <typename F>
-  // NOLINTNEXTLINE(google-explicit-constructor)
+  // NOLINTNEXTLINE(google-explicit-constructor, misc-explicit-constructor)
   Func(F func) : func_(new CallableImpl<F>(func)) {}
 
   ~Func() { delete func_; }
 
   template <typename F, typename... Args>
-  // NOLINTNEXTLINE(google-explicit-constructor)
+  // NOLINTNEXTLINE(google-explicit-constructor, misc-explicit-constructor)
   Func(F func, Args... args)
       : func_(new CallableImpl<F, Args...>(func, args...)) {}
 
@@ -58,8 +58,7 @@ class Func {
   template <typename F, typename... Args>
   class CallableImpl : public Callable {
    public:
-    // NOLINTNEXTLINE(google-explicit-constructor, misc-unused-parameters)
-    CallableImpl(F func, Args... args) : func_(func) {}
+    CallableImpl(F func, Args... args) : func_(func) {}  // NOLINT
     ~CallableImpl() override = default;
     void Execute() override { func_(); }
 
@@ -82,10 +81,9 @@ int main(int argc, char* argv[]) {
   (void)argc;
   (void)argv;
   std::cout << "Sample implementation of the type erasure design pattern\n";
-  CallFunc([]() {
-    std::cout << "Call function with no arguments " << count << '\n';
-  });
-  CallFunc([=]() {
+  CallFunc(
+      [] { std::cout << "Call function with no arguments " << count << '\n'; });
+  CallFunc([=] {
     std::cout << "Call function with captured (by value) arguments " << count
               << '\n';
   });

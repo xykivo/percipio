@@ -32,6 +32,8 @@
 """Shell script operators sample
 """
 
+load("@rules_shell//shell:sh_binary.bzl", "sh_binary")
+
 sh_binary(
     name = "shoperators",
     srcs = ["src/operators.sh"],
