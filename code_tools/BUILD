@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: BSD-3-Clause
+#
 # BSD 3-Clause License
 #
 # Copyright (c) 2021, Dror Smolarsky
@@ -42,8 +44,10 @@ py_binary(
     srcs = [
         "src/change_license.py",
         "src/gpl3_license.py",
+        "src/__init__.py",
     ],
     main = "src/change_license.py",
+    legacy_create_init = 0,
     python_version = "PY3",
     visibility = ["//visibility:public"],
 )

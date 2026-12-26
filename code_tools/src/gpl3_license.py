@@ -1,6 +1,8 @@
 #!/usr/bin/python3
 # -*- coding: utf-8 -*-
 
+# SPDX-License-Identifier: BSD-3-Clause
+#
 # BSD 3-Clause License
 #
 # Copyright (c) 2021, Dror Smolarsky
@@ -717,9 +719,9 @@ GNU Lesser General Public License instead of this License\. But first,
 please read <https://www\.gnu\.org/licenses/why-not-lgpl\.html>\.
 '''.split('\n')
 
-GPL3_LICENSE_NOTICE = r'''(?:License
+GPL3_LICENSE_NOTICE = r'''SPDX-License-Identifier: GPL-3.0-or-later
 
-)?Copyright \(C\) (?P<year>[\d\-]+) (?P<copyright_owner>[\w\s]+)
+(?:License )?Copyright \(C\) (?P<year>[\d\-]+) (?P<copyright_owner>[\w\s]+)
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by

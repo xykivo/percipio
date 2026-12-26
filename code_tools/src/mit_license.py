@@ -32,7 +32,9 @@
 # ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 # POSSIBILITY OF SUCH DAMAGE.
 
-MIT_LICENSE_CLAUSE = r'''Copyright \(c\) (?P<year>[\d\-]+) (?P<copyright_owner>[\w\s]+)
+MIT_LICENSE_CLAUSE = r'''SPDX-License-Identifier: MIT
+
+Copyright \(c\) (?P<year>[\d\-]+) (?P<copyright_owner>[\w\s]+)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files \(the "Software"\), to deal
