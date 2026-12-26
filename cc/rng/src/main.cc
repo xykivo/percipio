@@ -31,8 +31,10 @@
 
 #include <cstdint>
 
+#include <exception>
 #include <iostream>
 #include <random>
+#include <system_error>
 
 namespace {
 
@@ -60,6 +62,7 @@ void UniformIntDistributionWithDefaultSeed(int series_count, int series_size) {
 // NOLINTNEXTLINE(bugprone-easily-swappable-parameters)
 void UniformIntDistributionWithConstantSeed(int series_count, int series_size) {
   static constexpr int64_t kSeed = 1;
+  // NOLINTNEXTLINE(bugprone-random-generator-seed)
   std::mt19937_64 rng_generator(kSeed);
   static constexpr int kMinInt = 1;
   static constexpr int kMaxInt = 11;
@@ -78,11 +81,19 @@ void UniformIntDistributionWithConstantSeed(int series_count, int series_size) {
 
 /// C++ random main entry point
 int main() {
-  std::cout << "STL random samples\n";
-  static constexpr int kSeriesCount = 2;
-  static constexpr int kSeriesSize = 21;
-  UniformIntDistributionWithDefaultSeed(kSeriesCount, kSeriesSize);
-  UniformIntDistributionWithConstantSeed(kSeriesCount, kSeriesSize);
-  UniformIntDistributionWithConstantSeed(kSeriesCount, kSeriesSize);
+  try {
+    std::cout << "STL random samples\n";
+    static constexpr int kSeriesCount = 2;
+    static constexpr int kSeriesSize = 21;
+    UniformIntDistributionWithDefaultSeed(kSeriesCount, kSeriesSize);
+    UniformIntDistributionWithConstantSeed(kSeriesCount, kSeriesSize);
+    UniformIntDistributionWithConstantSeed(kSeriesCount, kSeriesSize);
+  } catch (const std::system_error& error) {
+    std::cerr << "random device error: " << error.what() << '\n';
+    return 1;
+  } catch (const std::exception& error) {
+    std::cerr << "unexpected error: " << error.what() << '\n';
+    return 1;
+  }
   return 0;
 }

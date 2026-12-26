@@ -55,8 +55,9 @@ void CountInt(const std::array<int, ArraySize>& array, int integer) {
 /// C++ count main entry point
 int main() {
   std::cout << "STL std::count samples\n";
-  static constexpr std::array<int, 10> kIntegerArray{1, 2, 2, 3, 3,
-                                                     3, 4, 4, 4, 4};
+  static constexpr std::array<int, 10> kIntegerArray{
+      1, 2, 2, 3, 3, 3, 4, 4, 4, 4,
+  };
   static constexpr int kMaxIntCounted = 4;
   for (int i = 0; kMaxIntCounted > i; ++i) {
     CountInt(kIntegerArray, i);

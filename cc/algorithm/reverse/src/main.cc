@@ -42,7 +42,7 @@ int main() {
   // NOLINTNEXTLINE(readability-magic-numbers)
   std::array<int, kArraySize> array{0, 1, 2, 3, 4, 5, 6, 7};
   std::cout << "Reversing array=[";
-  auto print_int = [](int integer) { std::cout << integer << ' '; };
+  const auto print_int = [](int integer) { std::cout << integer << ' '; };
   // NOLINTNEXTLINE(modernize-use-ranges)
   std::for_each(array.begin(), array.end(), print_int);
   std::cout << "] -> ";

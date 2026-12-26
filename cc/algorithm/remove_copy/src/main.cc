@@ -36,18 +36,19 @@
 int main() {
   std::cout << "STL std::remove_copy sample\n";
   static constexpr int kArraySize{8};
-  static constexpr std::array<int, kArraySize> kSrcArray{-1, 1, -1, 2,
-                                                         -1, 3, -1, 4};
+  static constexpr std::array<int, kArraySize> kSrcArray{
+      -1, 1, -1, 2, -1, 3, -1, 4,
+  };
   std::array<int, kSrcArray.size()> dst_array{};
   static constexpr int kRemovedElement{-1};
   std::cout << "copy (except " << kRemovedElement << ") from [";
-  auto print_int = [](int integer) { std::cout << integer << ' '; };
+  const auto print_int = [](int integer) { std::cout << integer << ' '; };
   // NOLINTNEXTLINE(modernize-use-ranges)
   std::for_each(kSrcArray.begin(), kSrcArray.end(), print_int);
   std::cout << "] to [";
   // NOLINTNEXTLINE(modernize-use-ranges)
-  auto* iter = std::remove_copy(kSrcArray.begin(), kSrcArray.end(),
-                                dst_array.begin(), kRemovedElement);
+  const auto* iter = std::remove_copy(kSrcArray.begin(), kSrcArray.end(),
+                                      dst_array.begin(), kRemovedElement);
   // NOLINTNEXTLINE(modernize-use-ranges)
   std::for_each(dst_array.begin(), dst_array.end(), print_int);
   std::cout << "]\n";

@@ -43,7 +43,7 @@ namespace {
 /// negative intergers are in an array of integers
 template <size_t ArraySize>
 void CountIfNegative(const std::array<int, ArraySize>& array) {
-  auto is_negative = [](int integer) { return (integer > 0); };
+  const auto is_negative = [](int integer) { return (integer > 0); };
   const int negative_count =
       std::count_if(array.begin(), array.end(), is_negative);
   xykivo::percipio::util::OutputRange(std::cout, array.begin(), array.end(),
@@ -56,8 +56,9 @@ void CountIfNegative(const std::array<int, ArraySize>& array) {
 /// C++ count_if main entry point
 int main() {
   std::cout << "STL std::count_if samples\n";
-  static constexpr std::array<int, 10> kIntegerArray{1,  -1, 2,  -2, 3,
-                                                     -3, 4,  -4, 5,  -5};
+  static constexpr std::array<int, 10> kIntegerArray{
+      1, -1, 2, -2, 3, -3, 4, -4, 5, -5,
+  };
   CountIfNegative(kIntegerArray);
   return 0;
 }

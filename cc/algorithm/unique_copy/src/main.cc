@@ -39,10 +39,11 @@ int main() {
   std::cout << "STL std::unique_copy example\n";
   static constexpr size_t kArraySize{16};
   std::array<int, kArraySize> src_array{
-      0, 1, 2, 2, 3, 3, 3, 4,   // NOLINT(readability-magic-numbers)
-      4, 4, 4, 5, 5, 5, 5, 5};  // NOLINT(readability-magic-numbers)
+      0, 1, 2, 2, 3, 3, 3, 4,  // NOLINT(readability-magic-numbers)
+      4, 4, 4, 5, 5, 5, 5, 5,  // NOLINT(readability-magic-numbers)
+  };
   std::cout << "Equality unique - array=[";
-  auto print_int = [](int integer) { std::cout << integer << ' '; };
+  const auto print_int = [](int integer) { std::cout << integer << ' '; };
   // NOLINTNEXTLINE(modernize-use-ranges)
   std::for_each(src_array.begin(), src_array.end(), print_int);
   std::array<int, kArraySize> dst_array{};
@@ -55,14 +56,17 @@ int main() {
   std::cout << "]\n";
 
   std::cout << "Predicate (equal LSB) unique - array=[";
-  src_array = {0, 1, 3, 5, 7, 2, 4, 6,   // NOLINT(readability-magic-numbers)
-               8, 1, 2, 3, 4, 5, 6, 7};  // NOLINT(readability-magic-numbers)
+  src_array = {
+      0, 1, 3, 5, 7, 2, 4, 6,  // NOLINT(readability-magic-numbers)
+      8, 1, 2, 3, 4, 5, 6, 7,  // NOLINT(readability-magic-numbers)
+  };
 
   // NOLINTNEXTLINE(modernize-use-ranges)
   std::for_each(src_array.begin(), src_array.end(), print_int);
-  auto equal_lsb = [](int int_0, int int_1) {
-    static constexpr int kLsbMask{0x1};
-    return ((int_0 & kLsbMask) == (int_1 & kLsbMask));
+  const auto equal_lsb = [](int int_0, int int_1) {
+    static constexpr unsigned int kLsbMask{0x1};
+    return ((static_cast<unsigned int>(int_0) & kLsbMask) ==
+            (static_cast<unsigned int>(int_1) & kLsbMask));
   };
   // NOLINTNEXTLINE(modernize-use-ranges)
   unique_array_end = std::unique_copy(src_array.begin(), src_array.end(),

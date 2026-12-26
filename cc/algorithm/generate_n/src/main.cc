@@ -37,7 +37,7 @@ int main() {
   std::cout << "STL std::generate_n sample\n";
   static constexpr int kArraySize{21};
   std::array<int, kArraySize> array{};
-  auto fibonachi_generator = [num_0 = 0, num_1 = 1]() mutable {
+  const auto fibonachi_generator = [num_0 = 0, num_1 = 1]() mutable {
     const int next = num_0 + num_1;
     num_0 = num_1;
     num_1 = next;
@@ -45,7 +45,7 @@ int main() {
   };
   std::cout << "generating fibonachi " << array.size() / 2 << " numbers\n";
   std::generate_n(array.begin(), array.size() / 2, fibonachi_generator);
-  auto print_int = [](int integer) { std::cout << integer << ' '; };
+  const auto print_int = [](int integer) { std::cout << integer << ' '; };
   // NOLINTNEXTLINE(modernize-use-ranges)
   std::for_each(array.begin(), array.end(), print_int);
   std::cout << '\n';

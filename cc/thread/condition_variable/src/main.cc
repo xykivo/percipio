@@ -43,7 +43,7 @@ std::condition_variable cond_var{};
 
 void WorkerFunction(std::string_view name, bool* start, int count) {
   std::unique_lock lock(mtx);
-  cond_var.wait(lock, [&start]() { return start; });
+  cond_var.wait(lock, [&start] { return start; });
   for (int i = 0; i < count; ++i) {
     std::cout << std::format("{0} counting - {1}\n", name, i);
   }
