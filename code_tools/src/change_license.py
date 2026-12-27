@@ -237,7 +237,7 @@ def change_file_license(path, new_license_name):
     '''
     file_name = os.path.split(path)[1]
     ext = os.path.splitext(file_name)[1]
-    if ('.bzl' == ext) or ('WORKSPACE' == file_name) or ('BUILD' == file_name):
+    if ('.bzl' == ext) or ('WORKSPACE' == file_name) or ('BUILD.bazel' == file_name):
         change_source_file_license(path, '#', new_license_name)
     elif ('.h' == ext) or ('.cc' == ext):
         change_source_file_license(path, r'//', new_license_name)
