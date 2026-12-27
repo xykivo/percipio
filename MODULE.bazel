@@ -73,6 +73,9 @@ bazel_dep(name = "rules_java", version = "10.0.0")
 # Python
 bazel_dep(name = "rules_python", version = "2.5.2")
 
+# Rust
+bazel_dep(name = "rules_rust", version = "0.76.2")
+
 # Shell
 bazel_dep(name = "rules_shell", version = "0.6.1")
 
